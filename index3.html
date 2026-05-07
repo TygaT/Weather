@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            width: 100%;
+            height: 100%;
+            background-image: url('Weather Pic.jpg'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            opacity: 0.8;
+        }
+        #weather {
+            background:none;
+            padding: 20px;
+            color: beige;
+        }
+        #city{
+            font-weight: bold;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <section class="container col-md-6">
+        <div class="input-group mb-3 py-5 gap-2">
+            <input type="text" id="city-input" class="form-control" placeholder="Where Are You ">
+            <button id="search-button" class="btn btn-primary">Check Weather</button>
+        </div>
+        <div id="weather" style="display: none;">
+            <h2 id="city" class="display-2"></h2>
+            <p id="temperature" class="display-4"></p>
+            <p id="timezone" class="display-6"></p>
+        </div>
+   </section> 
+
+<script>
+const apiKey = '6ecdf0e5fa513b1e1424c532771fbfef';
+const searchButn = document.getElementById('search-button');
+const cityInput = document.getElementById('city-input');
+
+searchButn.addEventListener('click', () => {
+    const cityValue = cityInput.value;
+    if (cityValue) {
+        fetchWeather(cityValue);
+    }
+});
+
+async function fetchWeather(city) {
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.cod === 200) {
+            document.getElementById('city').innerText = data.name;
+            document.getElementById('temperature').innerText = Math.round(data.main.temp) + "°C";
+            document.getElementById('timezone').innerText = Math.round(data.timezone) + "s"; 
+            document.getElementById('weather').style.display = "block";
+        } else {
+            alert("No where to be found.");
+        }
+    } catch (error) {
+        console.error("You are lost, ask for help:", error);
+    }
+}
+</script>
+</body>
+</html>
